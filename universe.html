@@ -50,5 +50,40 @@
     <p>My first demo will go here.</p>
   </section>
 </main>
+<script>
+  const sky = document.querySelector('header');
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  let last;
+  sky.addEventListener('pointerleave', () => { last = undefined; });
+  sky.addEventListener('pointermove', (event) => {
+    if (reducedMotion.matches || event.pointerType === 'touch') return;
+    const { clientX: x, clientY: y } = event;
+    const now = performance.now();
+    if (!last) {
+      last = { x, y, now };
+      return;
+    }
+    if (now - last.now < 24) return;
+    const dx = x - last.x;
+    const dy = y - last.y;
+    last = { x, y, now };
+    const distance = Math.hypot(dx, dy);
+    if (distance < 3) return;
+    const streak = document.createElement('span');
+    streak.setAttribute('aria-hidden', 'true');
+    streak.style.cssText = `
+      position: fixed; left: ${x}px; top: ${y}px;
+      width: ${Math.min(distance, 90)}px; height: 3px;
+      pointer-events: none; z-index: 10; border-radius: 50%;
+      background: linear-gradient(90deg, white, #83bfff, transparent);
+      filter: drop-shadow(0 0 4px #8bcaff);
+      transform-origin: left center;
+      transform: rotate(${Math.atan2(-dy, -dx)}rad);
+    `;
+    document.body.append(streak);
+    streak.animate([{ opacity: 1 }, { opacity: 0 }], 380)
+      .finished.then(() => streak.remove());
+  });
+</script>
 </body>
 </html>
