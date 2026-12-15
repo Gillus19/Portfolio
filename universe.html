@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aidan Gill | Explore My Universe</title>
+<style>
+  body {
+    margin: 0;
+    background: #05070f;
+    color: #f3f5ff;
+    text-align: center;
+    font: 1rem/1.6 system-ui, sans-serif;
+  }
+  header {
+    min-height: 85vh;
+    display: grid;
+    place-content: center;
+    padding: 1rem;
+    background:
+      radial-gradient(circle at 17px 23px, #fff9 1px, transparent 2px) 0 0 / 97px 113px,
+      radial-gradient(ellipse at 50% 65%, #182849, transparent 65%);
+  }
+  h1 { margin: 0; font-size: clamp(2rem, 7vw, 5rem); }
+  a { color: #d5e5ff; text-underline-offset: .3em; }
+  a:focus-visible { outline: 2px solid white; outline-offset: 8px; }
+  .moon { display: grid; justify-items: center; gap: 1rem; margin: 2rem auto; }
+  .moon img {
+    display: block;
+    width: min(65vw, 250px);
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 50%;
+  }
+  section { min-height: 65vh; padding: 3rem 1rem; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Aidan Gill</h1>
+  <p>Explore my universe</p>
+  <a class="moon" href="#projects">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/e/e1/FullMoon2010.jpg" alt="">
+    AI Projects
+  </a>
+</header>
+<main>
+  <section id="projects">
+    <h2>AI Projects</h2>
+    <p>My first demo will go here.</p>
+  </section>
+</main>
+</body>
+</html>
